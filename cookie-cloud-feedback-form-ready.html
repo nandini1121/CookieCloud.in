@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cookie Cloud — Feedback Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --mauve: #9E7B9B;
+      --mauve-light: #C9A8C6;
+      --mauve-pale: #F0E8F0;
+      --mauve-mid: #B08FAE;
+      --mauve-dark: #6B4F69;
+      --mauve-deeper: #3D2B3C;
+      --cream: #FAF6F0;
+      --warm-white: #FDF9F7;
+      --text-main: #2E1F2D;
+      --text-soft: #7A5C79;
+      --text-muted: #A88EA7;
+      --gold: #C4965A;
+      --gold-light: #E8C99A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: var(--mauve-dark);
+      padding: 3rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(196,150,90,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(192,158,198,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .cookie-icon { width: 80px; height: 80px; margin: 0 auto 1.2rem; display: block; }
+
+    .brand-est {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #FAF0F9;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-name em { font-style: italic; color: var(--gold-light); }
+
+    .hero-tagline {
+      font-size: 13px;
+      color: var(--mauve-light);
+      letter-spacing: 2px;
+      font-weight: 300;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(240,232,240,0.8);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .wave { display: block; width: 100%; margin-top: -1px; }
+
+    .form-container {
+      padding: 0.5rem 2rem 3rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--mauve-dark);
+      margin: 2rem 0 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--mauve-pale);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-icon { width: 24px; height: 24px; flex-shrink: 0; }
+
+    .field { margin-bottom: 1.3rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .two-col { grid-template-columns: 1fr; }
+      .radio-grid { grid-template-columns: 1fr; }
+      .brand-name { font-size: 2.2rem; }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.8px;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem 1.1rem;
+      border: 1.5px solid var(--mauve-pale);
+      border-radius: 10px;
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      color: var(--text-main);
+      background: var(--warm-white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--mauve);
+      box-shadow: 0 0 0 3px rgba(158,123,155,0.12);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239E7B9B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
+
+    .star-row { display: flex; gap: 10px; margin-top: 0.3rem; }
+
+    .star { width: 42px; height: 42px; cursor: pointer; transition: transform 0.15s; }
+    .star:hover { transform: scale(1.15); }
+    .star path { transition: fill 0.15s; }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 0.3rem;
+    }
+
+    .radio-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid var(--mauve-pale);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--warm-white);
+      transition: border-color 0.18s, background 0.18s;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .radio-chip:has(input:checked) {
+      border-color: var(--mauve);
+      background: rgba(158,123,155,0.08);
+      color: var(--mauve-dark);
+      font-weight: 500;
+    }
+
+    .radio-chip input { display: none; }
+
+    .chip-dot {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--mauve-light);
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .radio-chip:has(input:checked) .chip-dot {
+      background: var(--mauve);
+      border-color: var(--mauve);
+    }
+
+    .checkbox-list { display: flex; flex-direction: column; gap: 9px; margin-top: 0.3rem; }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid var(--mauve-pale);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--warm-white);
+      transition: border-color 0.18s, background 0.18s;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .check-chip:has(input:checked) {
+      border-color: var(--mauve);
+      background: rgba(158,123,155,0.08);
+      color: var(--mauve-dark);
+      font-weight: 500;
+    }
+
+    .check-chip input { display: none; }
+
+    .check-box {
+      width: 17px; height: 17px;
+      border: 1.5px solid var(--mauve-light);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .check-chip:has(input:checked) .check-box {
+      background: var(--mauve);
+      border-color: var(--mauve);
+    }
+
+    .check-chip:has(input:checked) .check-box::after {
+      content: '';
+      width: 9px; height: 5px;
+      border-left: 2px solid white;
+      border-bottom: 2px solid white;
+      transform: rotate(-45deg) translateY(-1px);
+      display: block;
+    }
+
+    .range-wrap { padding: 0.4rem 0; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 4px;
+      background: linear-gradient(to right, var(--mauve) 0%, var(--mauve) var(--val, 67%), var(--mauve-pale) var(--val, 67%), var(--mauve-pale) 100%);
+      outline: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--mauve-dark);
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 0 0 1.5px var(--mauve);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--mauve-dark);
+      cursor: pointer;
+      border: 3px solid white;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .range-val {
+      text-align: center;
+      font-weight: 500;
+      color: var(--mauve-dark);
+      font-size: 15px;
+      margin-top: 0.4rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 2.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--mauve-pale);
+    }
+
+    .cookie-illustrations {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      padding: 1.8rem 0 0.8rem;
+      opacity: 0.5;
+    }
+
+    .hero-actions { margin-top: 1.8rem; }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 2.4rem;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .start-btn:hover { background: var(--gold-light); color: var(--mauve-deeper); transform: translateY(-1px); }
+
+    .error-msg {
+      display: none;
+      margin: 0.7rem 0 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      background: rgba(160, 50, 50, 0.08);
+      color: #8a2f2f;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .submit-area { text-align: center; margin-top: 2.2rem; }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 3rem;
+      background: var(--mauve-dark);
+      color: #FAF0F9;
+      border: none;
+      border-radius: 100px;
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .submit-btn:hover { background: var(--mauve); transform: translateY(-1px); }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .note { font-size: 12px; color: var(--text-muted); margin-top: 0.8rem; }
+
+    .submit-btn:disabled {
+      background: var(--mauve-light);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submitted-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(158,123,155,0.1);
+      border: 1.5px solid var(--mauve-light);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      margin-top: 1.4rem;
+      font-size: 15px;
+      color: var(--mauve-dark);
+      font-weight: 500;
+      animation: fadeSlideIn 0.4s ease forwards;
+    }
+
+    .submitted-banner.visible { display: flex; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .tick-circle {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--mauve);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .thank-you { display: none; text-align: center; padding: 4rem 2rem; }
+    .thank-you.visible { display: block; }
+
+    .ty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--mauve-dark);
+      margin: 1.2rem 0 0.7rem;
+    }
+
+    .ty-sub { color: var(--text-soft); font-size: 16px; line-height: 1.8; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <svg class="cookie-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="36" cy="36" r="32" fill="rgba(196,150,90,0.25)"/>
+        <circle cx="36" cy="36" r="26" fill="#C4965A"/>
+        <circle cx="36" cy="36" r="24" fill="#D4A96A"/>
+        <circle cx="26" cy="30" r="3.5" fill="#7A5020"/>
+        <circle cx="42" cy="26" r="2.8" fill="#7A5020"/>
+        <circle cx="44" cy="42" r="3.2" fill="#7A5020"/>
+        <circle cx="28" cy="44" r="2.5" fill="#7A5020"/>
+        <circle cx="36" cy="36" r="2.2" fill="#7A5020"/>
+        <circle cx="32" cy="21" r="1.8" fill="#7A5020"/>
+        <circle cx="50" cy="34" r="2" fill="#7A5020"/>
+        <path d="M28 52 Q36 58 44 52" stroke="#B8862A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="30" r="1.5" fill="#E8C99A"/>
+        <circle cx="42" cy="26" r="1.2" fill="#E8C99A"/>
+      </svg>
+      <p class="brand-est">Est. 2025</p>
+      <h1 class="brand-name"><em>Cookie</em> Cloud</h1>
+      <p class="hero-tagline">Baked with love, every cloud</p>
+      <p class="hero-desc">Your thoughts make our cookies sweeter. Share your experience and help us bake something even more magical for you.</p>
+      <div class="hero-actions">
+        <button type="button" class="start-btn" id="start-feedback-btn">Start feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 0 Q360 40 720 20 Q1080 0 1440 30 L1440 0 Z" fill="#6B4F69"/>
+  </svg>
+
+  <div class="form-container">
+    <form id="the-form" novalidate>
+
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="8" r="4" fill="#9E7B9B" opacity="0.7"/>
+          <path d="M3 19c0-4 3.6-6 8-6s8 2 8 6" stroke="#9E7B9B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        About you
+      </div>
+
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" placeholder="E.g. Priya Sharma" id="name"/>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>Email address</label>
+          <input type="email" placeholder="hello@example.com" id="email"/>
+        </div>
+        <div class="field">
+          <label>Contact number</label>
+          <input type="tel" placeholder="+91 98765 43210" id="phone"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How did you hear about us?</label>
+        <select id="source">
+          <option value="" disabled selected>Choose one…</option>
+          <option>Instagram / social media</option>
+          <option>Word of mouth</option>
+          <option>Local market or pop-up</option>
+          <option>Google search</option>
+          <option>Flyer or poster</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" fill="#C4965A" opacity="0.25"/>
+          <circle cx="11" cy="11" r="5" fill="#C4965A" opacity="0.5"/>
+          <path d="M8 11l2 2 4-4" stroke="#7A5020" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Your order experience
+      </div>
+
+      <div class="field">
+        <label>What did you order?</label>
+        <select id="product">
+          <option value="" disabled selected>Select a product…</option>
+          <option>Classic chocolate chip cookies</option>
+          <option>Stuffed cookie box</option>
+          <option>Custom celebration cookies</option>
+          <option>Cookie cloud platter</option>
+          <option>Seasonal special</option>
+          <option>Other / multiple items</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>How was the taste?</label>
+        <div class="star-row" id="taste-stars">
+          <svg class="star" data-val="1" viewBox="0 0 38 38" fill="none"><path d="M19 4l3.7 11.3H34L24.8 22l3.7 11.3L19 27.3 10.5 33.3 14.2 22 5 15.3h11.3L19 4z" fill="#EDE8EC" stroke="#C9A8C6" stroke-width="1.2"/></svg>
+          <svg class="star" data-val="2" viewBox="0 0 38 38" fill="none"><path d="M19 4l3.7 11.3H34L24.8 22l3.7 11.3L19 27.3 10.5 33.3 14.2 22 5 15.3h11.3L19 4z" fill="#EDE8EC" stroke="#C9A8C6" stroke-width="1.2"/></svg>
+          <svg class="star" data-val="3" viewBox="0 0 38 38" fill="none"><path d="M19 4l3.7 11.3H34L24.8 22l3.7 11.3L19 27.3 10.5 33.3 14.2 22 5 15.3h11.3L19 4z" fill="#EDE8EC" stroke="#C9A8C6" stroke-width="1.2"/></svg>
+          <svg class="star" data-val="4" viewBox="0 0 38 38" fill="none"><path d="M19 4l3.7 11.3H34L24.8 22l3.7 11.3L19 27.3 10.5 33.3 14.2 22 5 15.3h11.3L19 4z" fill="#EDE8EC" stroke="#C9A8C6" stroke-width="1.2"/></svg>
+          <svg class="star" data-val="5" viewBox="0 0 38 38" fill="none"><path d="M19 4l3.7 11.3H34L24.8 22l3.7 11.3L19 27.3 10.5 33.3 14.2 22 5 15.3h11.3L19 4z" fill="#EDE8EC" stroke="#C9A8C6" stroke-width="1.2"/></svg>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Overall satisfaction</label>
+        <div class="range-wrap">
+          <input type="range" min="1" max="10" value="7" id="satisfaction" step="1" oninput="updateRange(this)">
+          <div class="range-labels"><span>Not great</span><span>Absolutely loved it</span></div>
+          <div class="range-val" id="satisfaction-val">7 / 10</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How was packaging & presentation?</label>
+        <div class="radio-grid">
+          <label class="radio-chip"><input type="radio" name="packaging" value="Beautiful — gift-worthy"><span class="chip-dot"></span>Beautiful, gift-worthy</label>
+          <label class="radio-chip"><input type="radio" name="packaging" value="Good, does the job"><span class="chip-dot"></span>Good, does the job</label>
+          <label class="radio-chip"><input type="radio" name="packaging" value="Needs improvement"><span class="chip-dot"></span>Needs improvement</label>
+          <label class="radio-chip"><input type="radio" name="packaging" value="Didn't notice"><span class="chip-dot"></span>Didn't notice</label>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <svg class="section-icon" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17V7a1 1 0 011-1h12a1 1 0 011 1v10" stroke="#9E7B9B" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M2 17h18" stroke="#9E7B9B" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="11" cy="10" r="2" fill="#C9A8C6" opacity="0.6"/>
+        </svg>
+        What we'd love to know
+      </div>
+
+      <div class="field">
+        <label>Which flavours do you wish we had? (pick all that apply)</label>
+        <div class="checkbox-list">
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Brown butter & sea salt"><span class="check-box"></span>Brown butter & sea salt</label>
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Matcha white chocolate"><span class="check-box"></span>Matcha white chocolate</label>
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Salted caramel crunch"><span class="check-box"></span>Salted caramel crunch</label>
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Rose & cardamom"><span class="check-box"></span>Rose & cardamom</label>
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Pistachio & honey"><span class="check-box"></span>Pistachio & honey</label>
+          <label class="check-chip"><input type="checkbox" name="flavours" value="Vegan / eggless options"><span class="check-box"></span>Vegan / eggless options</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Would you recommend Cookie Cloud to a friend?</label>
+        <div class="radio-grid">
+          <label class="radio-chip"><input type="radio" name="recommend" value="Absolutely!"><span class="chip-dot"></span>Absolutely!</label>
+          <label class="radio-chip"><input type="radio" name="recommend" value="Probably yes"><span class="chip-dot"></span>Probably yes</label>
+          <label class="radio-chip"><input type="radio" name="recommend" value="Maybe"><span class="chip-dot"></span>Maybe</label>
+          <label class="radio-chip"><input type="radio" name="recommend" value="Probably not"><span class="chip-dot"></span>Probably not</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How often do you order from us?</label>
+        <div class="radio-grid">
+          <label class="radio-chip"><input type="radio" name="frequency" value="First time"><span class="chip-dot"></span>First time</label>
+          <label class="radio-chip"><input type="radio" name="frequency" value="Occasionally"><span class="chip-dot"></span>Occasionally</label>
+          <label class="radio-chip"><input type="radio" name="frequency" value="Monthly"><span class="chip-dot"></span>Monthly</label>
+          <label class="radio-chip"><input type="radio" name="frequency" value="Very regularly"><span class="chip-dot"></span>Very regularly</label>
+        </div>
+      </div>
+
+      <div class="divider">a little more</div>
+
+      <div class="cookie-illustrations">
+        <svg width="44" height="44" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#D4A96A"/><circle cx="14" cy="17" r="2" fill="#7A5020"/><circle cx="24" cy="14" r="1.6" fill="#7A5020"/><circle cx="26" cy="24" r="1.8" fill="#7A5020"/><circle cx="15" cy="26" r="1.4" fill="#7A5020"/></svg>
+        <svg width="54" height="54" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#C4965A"/><circle cx="16" cy="20" r="2.8" fill="#7A5020"/><circle cx="28" cy="17" r="2.2" fill="#7A5020"/><circle cx="30" cy="29" r="2.4" fill="#7A5020"/><circle cx="18" cy="30" r="2" fill="#7A5020"/><circle cx="24" cy="23" r="1.8" fill="#7A5020"/></svg>
+        <svg width="44" height="44" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" fill="#D4A96A"/><circle cx="13" cy="18" r="1.8" fill="#7A5020"/><circle cx="22" cy="15" r="2" fill="#7A5020"/><circle cx="25" cy="25" r="1.6" fill="#7A5020"/><circle cx="14" cy="25" r="2.2" fill="#7A5020"/></svg>
+      </div>
+
+      <div class="field" style="margin-top:1.4rem;">
+        <label>Any other comments, requests or cookie dreams?</label>
+        <textarea id="comments" placeholder="Tell us anything — we read every single message 🍪"></textarea>
+      </div>
+
+      <div class="submit-area">
+        <div class="error-msg" id="error-msg"></div>
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9h14M9 3l6 6-6 6" stroke="#FAF0F9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Send my feedback
+        </button>
+        <p class="note">Takes less than 2 minutes · Your privacy is safe with us</p>
+      </div>
+
+      <div class="submitted-banner" id="submitted-banner">
+        <span class="tick-circle">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5.5 9.5L10.5 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Submitted! Thank you for sharing your feedback with Cookie Cloud 🍪
+      </div>
+    </form>
+
+    <div class="thank-you" id="thank-you">
+      <svg width="90" height="90" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" fill="rgba(158,123,155,0.12)"/>
+        <circle cx="40" cy="40" r="28" fill="#D4A96A"/>
+        <circle cx="28" cy="34" r="4" fill="#7A5020"/>
+        <circle cx="46" cy="30" r="3.2" fill="#7A5020"/>
+        <circle cx="48" cy="46" r="3.5" fill="#7A5020"/>
+        <circle cx="30" cy="48" r="3" fill="#7A5020"/>
+        <circle cx="40" cy="40" r="2.5" fill="#7A5020"/>
+        <path d="M28 60 Q40 68 52 60" stroke="#B8862A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M30 36 L38 44 L50 32" stroke="#FAF0F9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="ty-title">Thank you so much!</h2>
+      <p class="ty-sub">Your feedback means the world to us at Cookie Cloud.<br>We'll be baking something wonderful with your thoughts.</p>
+    </div>
+  </div>
+
+  <footer>© 2025 Cookie Cloud · Est. with love</footer>
+
+  <script>
+    // Paste your Google Apps Script Web App URL here after deployment.
+    const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwV2S7P0uJL4NSrek8DU3JKC5mgIZptsBlcWgvfMkKbIXA3PRWYlmJoGg_D0seYZP6_/exec';
+
+    const form = document.getElementById('the-form');
+    const startBtn = document.getElementById('start-feedback-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const banner = document.getElementById('submitted-banner');
+    const thankYou = document.getElementById('thank-you');
+    const errorMsg = document.getElementById('error-msg');
+    const satisfaction = document.getElementById('satisfaction');
+    const satisfactionVal = document.getElementById('satisfaction-val');
+    const tasteStars = document.getElementById('taste-stars');
+
+    let tasteRating = 0;
+
+    function updateRange(el) {
+      const val = Number(el.value);
+      const pct = (((val - 1) / 9) * 100).toFixed(0);
+      el.style.setProperty('--val', pct + '%');
+      satisfactionVal.textContent = val + ' / 10';
+    }
+
+    function paintStars(value, preview = false) {
+      document.querySelectorAll('#taste-stars .star path').forEach((path, index) => {
+        const active = index < value;
+        path.setAttribute('fill', active ? (preview ? 'rgba(196,150,90,0.5)' : '#C4965A') : '#EDE8EC');
+        path.setAttribute('stroke', active ? '#B8862A' : '#C9A8C6');
+      });
+    }
+
+    function getCheckedValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    function validateForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const product = document.getElementById('product').value;
+
+      if (!name) return 'Please enter your name.';
+      if (!email) return 'Please enter your email address.';
+      if (!email.includes('@') || !email.includes('.')) return 'Please enter a valid email address.';
+      if (!product) return 'Please select what you ordered.';
+      if (tasteRating === 0) return 'Please give a taste rating.';
+      if (!getCheckedValue('recommend')) return 'Please select whether you would recommend us.';
+      return '';
+    }
+
+    function collectFeedback() {
+      return {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        source: document.getElementById('source').value,
+        product: document.getElementById('product').value,
+        tasteRating,
+        satisfaction: satisfaction.value,
+        packaging: getCheckedValue('packaging'),
+        flavours: Array.from(document.querySelectorAll('input[name="flavours"]:checked')).map(item => item.value),
+        recommend: getCheckedValue('recommend'),
+        frequency: getCheckedValue('frequency'),
+        comments: document.getElementById('comments').value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+    }
+
+    startBtn.addEventListener('click', () => {
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('name').focus(), 450);
+    });
+
+    satisfaction.addEventListener('input', () => updateRange(satisfaction));
+    updateRange(satisfaction);
+
+    tasteStars.querySelectorAll('.star').forEach(star => {
+      star.addEventListener('click', () => {
+        tasteRating = Number(star.dataset.val);
+        paintStars(tasteRating);
+      });
+      star.addEventListener('mouseenter', () => paintStars(Number(star.dataset.val), true));
+      star.addEventListener('mouseleave', () => paintStars(tasteRating));
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const error = validateForm();
+      if (error) {
+        errorMsg.textContent = error;
+        errorMsg.classList.add('visible');
+        errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      errorMsg.classList.remove('visible');
+
+      const feedbackData = collectFeedback();
+
+      if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes('PASTE_YOUR')) {
+        errorMsg.textContent = 'Please paste your Google Apps Script Web App URL in the HTML file first.';
+        errorMsg.classList.add('visible');
+        errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Submitting...';
+
+      try {
+        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(feedbackData)
+        });
+
+        localStorage.setItem('cookieCloudLastFeedback', JSON.stringify(feedbackData));
+
+        submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5.5 9.5L10.5 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Submitted!';
+
+        banner.classList.add('visible');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        setTimeout(() => {
+          form.style.display = 'none';
+          thankYou.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 1200);
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send my feedback';
+        errorMsg.textContent = 'Submission failed. Please check your internet connection and Apps Script URL.';
+        errorMsg.classList.add('visible');
+        errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  </script>
+</body>
+</html>
